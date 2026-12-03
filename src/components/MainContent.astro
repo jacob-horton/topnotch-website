@@ -15,6 +15,8 @@ const products3 = products.filter((_, i) => i % 3 == 2);
 ---
 
 <script>
+	const PRODUCT_PAGE_DURATION = 5000;
+
 	async function cycleProduct(id, offset) {
 		const productCard = document.querySelector(id);
 		if (!productCard) {
@@ -66,7 +68,7 @@ const products3 = products.filter((_, i) => i % 3 == 2);
 	}
 
 	window.productOffset = 0;
-	setInterval(cycleProducts, 10000);
+	setInterval(cycleProducts, PRODUCT_PAGE_DURATION);
 </script>
 
 <script>
