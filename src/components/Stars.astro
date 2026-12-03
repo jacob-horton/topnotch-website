@@ -1,0 +1,15 @@
+---
+const { stars } = Astro.props;
+
+// Business card with QR Code (vCard)
+//
+// Top Notch logo higher quality + no bottom text
+// Top bar on mobile improvements
+// Reviews at bottom - cycle between companies
+---
+
+<div class="flex items-center gap-1">
+	{Array.from({length: stars}, () => (<svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.399 8.167-7.333-3.853-7.333 3.853 1.399-8.167-5.934-5.787 8.2-1.192z"/></svg>)) }
+
+	{Array.from({length: 5 - stars}, () => (<svg class="w-5 h-5 text-gray-200 fill-current" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.399 8.167-7.333-3.853-7.333 3.853 1.399-8.167-5.934-5.787 8.2-1.192z"/></svg>)) }
+</div>

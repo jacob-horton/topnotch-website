@@ -1,19 +1,26 @@
-<div class="bg-white shadow-md px-6 py-3 flex items-center justify-center w-full">
-	<div class="max-w-6xl flex gap-3 justify-between items-center whitespace-nowrap w-full">
-		<div class="flex gap-4 items-center">
-			<div class="bg-blue-500 w-fit px-3 py-0.5 rounded text-white font-bold">
-				TopNotch
-			</div>
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+---
 
-			<div class="flex gap-3">
-				<p>Swindon & Wiltshire</p>
-				<p>.</p>
+<div class="bg-white shadow-md py-5 flex items-center justify-center w-full sticky top-0 z-10">
+	<div class="max-w-7xl px-8 flex gap-3 justify-between items-center whitespace-nowrap w-full flex-col md:flex-row text-sm md:text-base">
+		<div class="flex gap-3 md:gap-8 items-center flex-col md:flex-row items-center">
+			<Image src={logo} alt="TopNotch logo" height={50} />
+
+			<div class="flex gap-1 md:gap-3 flex-col sm:flex-row items-center">
+				<p class="font-bold">Swindon & M4 Corridor</p>
+				<p class="hidden sm:block text-gray-400">•</p>
 				<p class="text-gray-400">Workspace fitting</p>
 			</div>
 		</div>
 
-		<div class="bg-blue-900 w-fit px-3 py-0.5 rounded text-white font-bold">
-			01793 XXX XXX
+		<div class="bg-topnotch-blue w-fit px-4 py-1.5 rounded text-white font-bold flex gap-3 items-center">
+			<div class="*:size-5">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+			</div>
+
+			<a href="tel:+447817031315" class="whitespace-nowrap">07817 031 315</a>
 		</div>
 	</div>
 </div>

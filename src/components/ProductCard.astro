@@ -1,0 +1,11 @@
+---
+// Initial values - javascript will change
+const { id, products } = Astro.props;
+---
+
+<section id={id} data-products={JSON.stringify(products)} class="w-full rounded-3xl overflow-clip bg-white shadow-md flex flex-1 flex-col items-center transition duration-300 p-3 gap-3">
+	<img class="h-70 w-full object-cover rounded-xl w-full overflow-clip" src={products[0].imgSrc} alt={products[0].name} />
+
+	<p class="px-8 py-2 text-center font-header">{products[0].name}</p>
+</section>
+
