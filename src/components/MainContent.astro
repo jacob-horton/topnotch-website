@@ -1,76 +1,17 @@
 ---
-import ProductCard from './ProductCard.astro';
+import ProductCards from './ProductCards.astro';
 import Card from './Card.astro';
 
 import { Image } from 'astro:assets';
 
-import heroImage from '../assets/hero.png';
-import charltonParkEstateImage from '../assets/charlton_park_estate.jpg';
-
 const { products } = Astro.props;
 
-const products1 = products.filter((_, i) => i % 3 == 0); 
-const products2 = products.filter((_, i) => i % 3 == 1); 
-const products3 = products.filter((_, i) => i % 3 == 2); 
+import heroImage from '../assets/hero.png';
+import charltonParkEstateImage from '../assets/charlton_park_estate.jpg';
 ---
 
-<script>
-	const PRODUCT_PAGE_DURATION = 5000;
-
-	async function cycleProduct(id, offset) {
-		const productCard = document.querySelector(id);
-		if (!productCard) {
-			console.warn('Product card not found')
-		    return;
-		}
-
-		const products = JSON.parse(productCard.dataset.products);
-		const wrappedOffset = offset % products.length;
-
-		const imageComponent = productCard.querySelector("img");
-		const nameComponent = productCard.querySelector("p");
-		if (!imageComponent || !nameComponent) {
-			console.warn('Product card not in expected format')
-		    return;
-		}
-
-		// Scale to 0% on x axis
-		productCard.classList.remove("ease-out");
-		productCard.classList.add("scale-x-0");
-		productCard.classList.add("ease-in");
-
-		// Wait length of transition
-		await new Promise((x) => setTimeout(x, 300));
-
-		// Change content
-		imageComponent.src = products[wrappedOffset].imgSrc;
-		nameComponent.textContent = products[wrappedOffset].name;
-
-		// Slight pause
-		await new Promise((x) => setTimeout(x, 0));
-		
-		// Scale back up to 100% on x axis
-		productCard.classList.add("ease-out");
-		productCard.classList.remove("scale-x-0");
-	}
-
-	async function cycleProducts() {
-		window.productOffset += 1;
-
-		// TODO: for loop
-		cycleProduct("#product-card-0", window.productOffset);
-
-		await new Promise((x) => setTimeout(x, 100));
-		cycleProduct("#product-card-1", window.productOffset);
-
-		await new Promise((x) => setTimeout(x, 100));
-		cycleProduct("#product-card-2", window.productOffset);
-	}
-
-	window.productOffset = 0;
-	setInterval(cycleProducts, PRODUCT_PAGE_DURATION);
-</script>
-
+<!-- Scroll to section with href -->
+<!-- TODO: move higher up? -->
 <script>
 	document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 		anchor.addEventListener('click', function (e) {
@@ -113,12 +54,7 @@ const products3 = products.filter((_, i) => i % 3 == 2);
 <section class="w-full flex flex-col gap-6">
 	<h2 class="font-bold text-2xl font-header">What we do:</h2>
 
-	<div class="flex gap-10 w-full lg:flex-row flex-col">
-		<!-- TODO: for loop -->
-		<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-0" products={products1} /></div>
-		<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-1" products={products2} /></div>
-		<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-2" products={products3} /></div>
-	</div>
+	<ProductCards products={products} />
 </section>
 
 <Card>
@@ -166,7 +102,7 @@ const products3 = products.filter((_, i) => i % 3 == 2);
 			<p>£5M Public Liability Insurance</p>
 		</div>
 
-		<a href="/about-us" class="bg-topnotch-blue text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+		<a href="/about" class="bg-topnotch-blue text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
 			<p>About us</p>
 		</a>
 	</div>
