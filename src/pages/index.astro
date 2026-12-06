@@ -5,8 +5,11 @@ import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
 import FlipCardGroup from '../components/FlipCardGroup.astro';
 
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = await getCollection("projects");
+
 import heroImage from '../assets/hero.png';
-import charltonParkEstateImage from '../assets/charlton_park_estate.jpg';
 
 import desksImage from '../assets/desks.png';
 import seatingImage from '../assets/seating.png';
@@ -14,6 +17,7 @@ import storageImage from '../assets/storage.png';
 import sitStandDesksImage from '../assets/sit_stand_desks.png';
 import soundBoothImage from '../assets/sound_booth.png';
 import flooringImage from '../assets/flooring.png';
+import { getCollection } from 'astro:content';
 
 const products = [
 	{ name: 'Desks', imgSrc: desksImage.src },
@@ -23,6 +27,13 @@ const products = [
 	{ name: 'Sound booths', imgSrc: soundBoothImage.src },
 	{ name: 'Flooring', imgSrc: flooringImage.src },
 ]
+
+
+const sortedProjects = projects.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const latestProject = sortedProjects[0];
 ---
 
 <Layout>
@@ -59,27 +70,7 @@ const products = [
 		<FlipCardGroup products={products} />
 	</section>
 
-	<Card>
-		<div class="flex flex-col gap-6">
-			<div class="flex flex-col font-header">
-				<p class="uppercase tracking-wider text-gray-300 font-bold">Recent Project</p>
-				<h2 class="font-bold text-2xl">Charlton Park Estate</h2>
-			</div>
-
-			<hr class="border-gray-200 py-2"/>
-
-			<div class="flex flex-col lg:flex-row gap-6 items-start">
-				<div class="flex flex-1">
-					<Image class="rounded-xl" src={charltonParkEstateImage} alt="Desks, monitor arms, and cabling installed at Charlton Park Estate" />
-				</div>
-				<div class="flex flex-col gap-4 flex-1">
-					<p><b>The brief:</b> Supply and install 8 electric sit-stand work stations, breakout sofa and table, 12-seater boardroom table and chairs. Power supplies to all plus monitors and stands.</p>
-					<p><b>How Top Notch handled it:</b> We made sure we were there to receive the deliveries and our project manager was on site to ensure everything was assembled and positioned to the client’s specification. We worked with the clients to ensure disruption was minimised and the site was tidied before we left.</p>
-					<p class="bg-topnotch-blue-light border-blue-200 px-5 py-3 rounded-xl"><b>Client's reaction:</b> "You've nailed it!"</p>
-				</div>
-			</div>
-		</div>
-	</Card>
+	<ProjectCard project={latestProject.data} />
 
 	<Card id="contact-us">
 		<h2 class="font-bold text-2xl font-header">Contact us</h2>

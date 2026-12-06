@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Card from '../components/Card.astro';
+
+const { project } = Astro.props;
+---
+
+<Card>
+	<div class="flex flex-col gap-6">
+		<div class="flex flex-col font-header">
+			<p class="uppercase tracking-wider text-gray-300 font-bold">Recent Project</p>
+			<h2 class="font-bold text-2xl">{project.client}</h2>
+		</div>
+
+		<hr class="border-gray-200 py-2"/>
+
+		<div class="flex flex-col lg:flex-row gap-6 items-start">
+			<div class="flex flex-1">
+				<Image
+				  src={project.image}
+				  alt={project.client}
+				  width={1200}
+				/>
+			</div>
+			<div class="flex flex-col gap-4 flex-1">
+				<p><b>The brief:</b> {project.brief}</p>
+				<p><b>How Top Notch handled it:</b> {project.approach}</p>
+				<p class="bg-topnotch-blue-light border-blue-200 px-5 py-3 rounded-xl"><b>Client's reaction:</b> "{project.reaction}"</p>
+			</div>
+		</div>
+	</div>
+</Card>
