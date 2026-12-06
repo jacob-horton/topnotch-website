@@ -1,0 +1,16 @@
+---
+// side: 'front' | 'back'
+const { product, side } = Astro.props;
+---
+
+<div
+  data-side={side}
+  class:list={[
+    "w-full rounded-3xl overflow-clip backface-hidden bg-white shadow-md flex flex-col items-center p-3 gap-3",
+    side === 'front' ? "relative" : "absolute inset-0 rotate-y-180"
+  ]}
+>
+  <img class="h-70 object-cover rounded-xl w-full" src={product.imgSrc} alt={product.name} />
+
+  <p class="px-8 py-2 text-center font-header">{product.name}</p>
+</div>

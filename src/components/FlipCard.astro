@@ -1,11 +1,17 @@
 ---
-// Initial values - javascript will change
-const { id, products } = Astro.props;
+import ProductCardFace from './ProductCardFace.astro';
+import { FLIP_DURATION } from '../data/products';
+
+const { front, back } = Astro.props;
 ---
 
-<section id={id} data-products={JSON.stringify(products)} class="w-full rounded-3xl overflow-clip bg-white shadow-md flex flex-1 flex-col items-center transition duration-300 p-3 gap-3">
-	<img class="h-70 w-full object-cover rounded-xl w-full overflow-clip" src={products[0].imgSrc} alt={products[0].name} />
-
-	<p class="px-8 py-2 text-center font-header">{products[0].name}</p>
-</section>
-
+<div data-flip-card class="[perspective:1000px] w-full">
+  <div
+    data-flipper
+    style={`--flip-duration: ${FLIP_DURATION}ms`}
+    class="relative w-full transition-transform [transition-duration:var(--flip-duration)] [transform-style:preserve-3d]"
+  >
+    <ProductCardFace side="front" product={front} />
+    <ProductCardFace side="back" product={back} />
+  </div>
+</div>

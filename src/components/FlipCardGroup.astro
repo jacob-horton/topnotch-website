@@ -1,86 +1,123 @@
 ---
 import FlipCard from './FlipCard.astro';
+import { FLIP_DURATION } from '../data/products';
 
 const { products } = Astro.props;
 
-const products1 = products.filter((_, i) => i % 3 == 0);
-const products2 = products.filter((_, i) => i % 3 == 1);
-const products3 = products.filter((_, i) => i % 3 == 2);
+const CARD_COUNT = 3;
+
+const cards = Array.from({ length: CARD_COUNT }, (_, i) => ({
+  front: products[i],
+  back: products[i + CARD_COUNT],
+}));
 ---
 
-<!-- TODO: is 3D rotation possible? Can we simplify this? -->
-<script>
-	const PRODUCT_PAGE_DURATION = 5000;
-
-	async function cycleProduct(id, offset) {
-		const productCard = document.querySelector(id);
-		if (!productCard) {
-			console.warn('Product card not found')
-		    return;
-		}
-
-		const products = JSON.parse(productCard.dataset.products);
-		const wrappedOffset = offset % products.length;
-
-		const imageComponent = productCard.querySelector("img");
-		const nameComponent = productCard.querySelector("p");
-		if (!imageComponent || !nameComponent) {
-			console.warn('Product card not in expected format')
-		    return;
-		}
-
-		// Scale to 0% on x axis
-		productCard.classList.remove("ease-out");
-		productCard.classList.add("scale-x-0");
-		productCard.classList.add("ease-in");
-
-		// Wait length of transition
-		await new Promise((x) => setTimeout(x, 300));
-
-		// Change content
-		imageComponent.src = products[wrappedOffset].imgSrc;
-		nameComponent.textContent = products[wrappedOffset].name;
-
-		// Slight pause
-		await new Promise((x) => setTimeout(x, 0));
-		
-		// Scale back up to 100% on x axis
-		productCard.classList.add("ease-out");
-		productCard.classList.remove("scale-x-0");
-	}
-
-	async function cycleProducts() {
-		window.productOffset += 1;
-
-		// TODO: for loop
-		cycleProduct("#product-card-0", window.productOffset);
-
-		await new Promise((x) => setTimeout(x, 100));
-		cycleProduct("#product-card-1", window.productOffset);
-
-		await new Promise((x) => setTimeout(x, 100));
-		cycleProduct("#product-card-2", window.productOffset);
-	}
-
-	window.productOffset = 0;
-	setInterval(cycleProducts, PRODUCT_PAGE_DURATION);
-</script>
-
-<script>
-	document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-		anchor.addEventListener('click', function (e) {
-			e.preventDefault();
-
-			document.querySelector(this.getAttribute('href')).scrollIntoView({
-				behavior: 'smooth'
-			});
-		});
-	});
-</script>
-
-<div class="flex gap-10 w-full lg:flex-row flex-col">
-	<!-- TODO: for loop -->
-	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-0" products={products1} /></div>
-	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-1" products={products2} /></div>
-	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-2" products={products3} /></div>
+<div
+  data-flip-group
+  data-products={JSON.stringify(products)}
+  data-flip-duration={FLIP_DURATION}
+  class="flex gap-10 w-full lg:flex-row flex-col"
+>
+  {cards.map(card => (
+    <FlipCard front={card.front} back={card.back} />
+  ))}
 </div>
+
+<script>
+  const group = document.querySelector('[data-flip-group]');
+
+  if (group) {
+    const products = JSON.parse(group.dataset.products);
+    const cards = [...group.querySelectorAll('[data-flip-card]')];
+    const flippers = cards.map(card => card.querySelector('[data-flipper]'));
+
+    const FLIP_DURATION = Number(group.dataset.flipDuration);
+    const CYCLE_DURATION = 5000;
+    const STAGGER = 100;
+
+    let rotation = 0;
+    let nextProductIndex = cards.length * 2;
+    let timer: number | undefined;
+    let stopped = false;
+    let cycling = false;
+
+    const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function cycleProducts() {
+      if (stopped || document.hidden || cycling) return;
+
+      cycling = true;
+      rotation += 180;
+
+      // Flip cards one at a time
+      for (const flipper of flippers) {
+        if (!flipper) continue;
+
+        flipper.style.transform = `rotateY(${rotation}deg)`;
+        await delay(STAGGER);
+      }
+
+      // Wait for the animation to finish
+      await delay(FLIP_DURATION);
+
+      // Find the now-hidden side
+      const hiddenSide = rotation / 180 % 2 === 1 ? 'front' : 'back';
+
+      // Replace hidden faces with the next products
+      cards.forEach((card, i) => {
+        const face = card.querySelector(`[data-side="${hiddenSide}"]`);
+        if (!face) return;
+
+        const product = products[(nextProductIndex + i) % products.length];
+
+        const img = face.querySelector('img');
+        const name = face.querySelector('p');
+
+        if (!img || !name) return;
+
+        img.src = product.imgSrc;
+        img.alt = product.name;
+        name.textContent = product.name;
+      });
+
+      nextProductIndex = (nextProductIndex + cards.length) % products.length;
+      cycling = false;
+    }
+
+    function scheduleNextCycle() {
+      if (stopped || document.hidden) return;
+
+      clearTimeout(timer);
+      timer = window.setTimeout(runCycle, CYCLE_DURATION);
+    }
+
+    async function runCycle() {
+      if (stopped || document.hidden) return;
+
+      await cycleProducts();
+      scheduleNextCycle();
+    }
+
+    function handleVisibilityChange() {
+      clearTimeout(timer);
+
+      if (!document.hidden) {
+        scheduleNextCycle();
+      }
+    }
+
+    function cleanup() {
+      stopped = true;
+      clearTimeout(timer);
+
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    // Start after five seconds
+    scheduleNextCycle();
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    window.addEventListener('pagehide', cleanup, { once: true });
+  }
+</script>
