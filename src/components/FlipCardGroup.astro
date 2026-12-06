@@ -1,13 +1,14 @@
 ---
-import ProductCard from './ProductCard.astro';
+import FlipCard from './FlipCard.astro';
 
 const { products } = Astro.props;
 
-const products1 = products.filter((_, i) => i % 3 == 0); 
-const products2 = products.filter((_, i) => i % 3 == 1); 
-const products3 = products.filter((_, i) => i % 3 == 2); 
+const products1 = products.filter((_, i) => i % 3 == 0);
+const products2 = products.filter((_, i) => i % 3 == 1);
+const products3 = products.filter((_, i) => i % 3 == 2);
 ---
 
+<!-- TODO: is 3D rotation possible? Can we simplify this? -->
 <script>
 	const PRODUCT_PAGE_DURATION = 5000;
 
@@ -79,7 +80,7 @@ const products3 = products.filter((_, i) => i % 3 == 2);
 
 <div class="flex gap-10 w-full lg:flex-row flex-col">
 	<!-- TODO: for loop -->
-	<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-0" products={products1} /></div>
-	<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-1" products={products2} /></div>
-	<div class="hover:rotate-0 transition duration-200 w-full"><ProductCard id="product-card-2" products={products3} /></div>
+	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-0" products={products1} /></div>
+	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-1" products={products2} /></div>
+	<div class="hover:rotate-0 transition duration-200 w-full"><FlipCard id="product-card-2" products={products3} /></div>
 </div>

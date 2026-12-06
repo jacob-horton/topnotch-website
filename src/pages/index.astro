@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
-import ProductCards from '../components/ProductCards.astro';
+import FlipCardGroup from '../components/FlipCardGroup.astro';
 
 import heroImage from '../assets/hero.png';
 import charltonParkEstateImage from '../assets/charlton_park_estate.jpg';
@@ -56,7 +56,7 @@ const products = [
 	<section class="w-full flex flex-col gap-6">
 		<h2 class="font-bold text-2xl font-header">What we do:</h2>
 
-		<ProductCards products={products} />
+		<FlipCardGroup products={products} />
 	</section>
 
 	<Card>
