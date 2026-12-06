@@ -1,9 +1,74 @@
 ---
-import AboutUs from '../components/AboutUs.astro';
+import { Image } from 'astro:assets';
+
 import Layout from '../layouts/Layout.astro';
-import "../styles/global.css"
+import Card from '../components/Card.astro';
+
+import richardImage from '../assets/richard.png';
 ---
 
 <Layout>
-	<AboutUs />
+	<Card>
+		<div class="flex flex-col gap-6">
+			<div class="flex flex-col font-header">
+				<h2 class="font-bold text-2xl">Richard Horton - Director / Project Manager</h2>
+			</div>
+
+			<div class="flex flex-col lg:flex-row gap-6 items-start">
+				<div class="flex flex-1">
+					<Image class="rounded-xl" src={richardImage} alt="Photo of the owner - Richard Horton" />
+				</div>
+				<div class="flex flex-col gap-4 flex-1">
+					<p>I had been working in the office refurbishment sector for around 5 years with Concept UK Ltd, but after it’s closure in 2026, I set up on my own business as Top Notch, focusing mainly on the supply and installation of office furniture along with office layout design.</p>
+
+					<p>Having built up great working relationships over those years, many of my clients and sub-contractors have followed me to Top Notch and I continue to provide the friendly and reliable service I have become known for.</p>
+
+					<p>I have a hands-on background is in engineering, which is not only where I get my attention to detail from, but it is also where I developed both my design and project management skills.</p>
+
+					<p>Over my years managing commercial refurbishment projects, I particularly enjoy working with clients to unlock the potential of their workspaces, transforming ideas into practical, well-designed environments that work for the people who use them.</p>
+
+					<p>I now bring all of this experience together in my own office design and installation business, offering a personal, practical and solutions-focused approach from initial concept through to completion.</p>
+				</div>
+			</div>
+		</div>
+	</Card>
+
+	<Card>
+		<div class="flex flex-col gap-4">
+			<div class="flex flex-col font-header">
+				<h2 class="font-bold text-2xl">What we do</h2>
+			</div>
+
+			<div class="flex flex-col gap-6 flex-1">
+				<section class="flex flex-col gap-3 flex-1">
+					<h3 class="font-bold text-xl">More than a furniture supplier:</h3>
+
+					<p>Top Notch can help you if you need to:</p>
+
+					<ul class="list-disc list-inside">
+						<li>Simply replace or add some office furniture.</li>
+						<li>Make better use of the space you have.</li>
+						<li>Update a tired office.</li>
+						<li>Create a better working environment.</li>
+					</ul>
+
+					<p>Top Notch specialises in improving workflow, collaboration, privacy, acoustics, wellbeing & accessibility.</p>
+				</section>
+
+				<section class="flex flex-col gap-3 flex-1">
+					<h3 class="font-bold text-xl">Process:</h3>
+
+					<p>We take time to understand your requirements and will offer a shortlist of suggestions at price-points to suit your budget. Where appropriate, free layout drawings can be useful to help you visualise different ideas and check that they can work within the space available.</p>
+
+					<p>Top Notch will manage the whole process from start to finish. Working with you to ensure the least amount of disruption to your business. Through experience, Top Notch has carefully selected the suppliers that offer the best quality for the price range you choose and have the top level of service to match.</p>
+
+					<p>We have developed a wealth of experience and contacts over the years in office refurbishment and can also offer other related services including electrical work, flooring, lighting, acoustics, the list goes on… it’s always worth asking, and we will happily manage these for you as part of the whole project.</p>
+
+					<p>VAT registered and covered with £5M public liability insurance, you can be assured of a professional service and peace of mind. We will work tirelessly to ensure your expectations are fully met and more often than not, exceeded.</p>
+
+					<p>Local and approachable, why not give us a call, we look forward to working with you.</p>
+				</section>
+			</div>
+		</div>
+	</Card>
 </Layout>

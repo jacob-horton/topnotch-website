@@ -1,9 +1,112 @@
 ---
-import Home from '../components/Home.astro';
+import { Image } from 'astro:assets';
+
 import Layout from '../layouts/Layout.astro';
-import "../styles/global.css"
+import Card from '../components/Card.astro';
+import ProductCards from '../components/ProductCards.astro';
+
+import heroImage from '../assets/hero.png';
+import charltonParkEstateImage from '../assets/charlton_park_estate.jpg';
+
+import desksImage from '../assets/desks.png';
+import seatingImage from '../assets/seating.png';
+import storageImage from '../assets/storage.png';
+import sitStandDesksImage from '../assets/sit_stand_desks.png';
+import soundBoothImage from '../assets/sound_booth.png';
+import flooringImage from '../assets/flooring.png';
+
+const products = [
+	{ name: 'Desks', imgSrc: desksImage.src },
+	{ name: 'Seating', imgSrc: seatingImage.src },
+	{ name: 'Storage', imgSrc: storageImage.src },
+	{ name: 'Sit-Stand Desking', imgSrc: sitStandDesksImage.src },
+	{ name: 'Sound booths', imgSrc: soundBoothImage.src },
+	{ name: 'Flooring', imgSrc: flooringImage.src },
+]
 ---
 
 <Layout>
-	<Home />
+	<Card>
+		<div class="flex lg:flex-row flex-col lg:gap-24 gap-6 h-min max-h-min">
+			<div class="flex flex-col gap-6 flex-5">
+				<h2 class="text-4xl font-extrabold leading-tight font-header">
+					Taking the hassle out of{' '}
+					<span class="text-topnotch-blue">Office Installations</span>.
+				</h2>
+
+				<p>Top Notch supplies, assembles and installs your chosen office furniture. We can even design your layout to help improve the use of space and productivity. And we are always on hand to help you choose the most suitable furniture to suit all budgets.</p>
+
+				<p>We organise ourselves around your workflow - arranging installations to minimise disruptions and downtime.</p>
+
+				<p>At Top Notch, we're not happy until you’re delighted with the end result.</p>
+
+				<!-- TODO: link to contact page + hover darker-->
+				<a href='#contact-us' class="bg-topnotch-blue text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+					<p>Talk to us today</p>
+					<div class="*:size-5">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					</div>
+				</a>
+			</div>
+
+			<Image class="lg:flex-3 h-fit object-cover min-w-0 rounded-xl" src={heroImage} alt="Office installation" />
+		</div>
+	</Card>
+
+	<section class="w-full flex flex-col gap-6">
+		<h2 class="font-bold text-2xl font-header">What we do:</h2>
+
+		<ProductCards products={products} />
+	</section>
+
+	<Card>
+		<div class="flex flex-col gap-6">
+			<div class="flex flex-col font-header">
+				<p class="uppercase tracking-wider text-gray-300 font-bold">Recent Project</p>
+				<h2 class="font-bold text-2xl">Charlton Park Estate</h2>
+			</div>
+
+			<hr class="border-gray-200 py-2"/>
+
+			<div class="flex flex-col lg:flex-row gap-6 items-start">
+				<div class="flex flex-1">
+					<Image class="rounded-xl" src={charltonParkEstateImage} alt="Desks, monitor arms, and cabling installed at Charlton Park Estate" />
+				</div>
+				<div class="flex flex-col gap-4 flex-1">
+					<p><b>The brief:</b> Supply and install 8 electric sit-stand work stations, breakout sofa and table, 12-seater boardroom table and chairs. Power supplies to all plus monitors and stands.</p>
+					<p><b>How Top Notch handled it:</b> We made sure we were there to receive the deliveries and our project manager was on site to ensure everything was assembled and positioned to the client’s specification. We worked with the clients to ensure disruption was minimised and the site was tidied before we left.</p>
+					<p class="bg-topnotch-blue-light border-blue-200 px-5 py-3 rounded-xl"><b>Client's reaction:</b> "You've nailed it!"</p>
+				</div>
+			</div>
+		</div>
+	</Card>
+
+	<Card id="contact-us">
+		<h2 class="font-bold text-2xl font-header">Contact us</h2>
+
+		<div class="flex flex-col pt-6 gap-4 text-topnotch-blue">
+			<div class="flex gap-4 items-center">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+
+				<a href="tel:+447817031315" class="whitespace-nowrap">07817 031 315</a>
+			</div>
+
+
+			<div class="flex gap-4 items-center">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail preview-icon"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+
+				<a class="whitespace-nowrap" href="mailto:topnotch.swindon@gmail.com">topnotch.swindon@gmail.com</a>
+			</div>
+
+			<div class="flex gap-3 opacity-50 pt-4">
+				<p>VAT registration: 528 6786 40</p>
+				<p class="text-gray-400">•</p>
+				<p>£5M Public Liability Insurance</p>
+			</div>
+
+			<a href="/about" class="bg-topnotch-blue text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+				<p>About us</p>
+			</a>
+		</div>
+	</Card>
 </Layout>
