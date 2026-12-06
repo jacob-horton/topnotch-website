@@ -1,5 +1,6 @@
 ---
-const { reviews } = Astro.props;
+import { getCollection } from "astro:content";
+const reviews = await getCollection("reviews");
 ---
 
 <div class="bg-white shadow-[0_-4px_6px_rgba(0,0,0,0.1)] py-4 flex items-center justify-center w-full sticky bottom-0 z-10">
@@ -7,11 +8,11 @@ const { reviews } = Astro.props;
 		<div class="rounded-full bg-gray-300 size-8 animate-pulse"></div>
 		<div class="flex flex-col text-xs">
 			<div class="flex gap-2">
-				<p class="font-bold">{reviews[0].person}</p>
+				<p class="font-bold">{reviews[0].data.person}</p>
 				<p class="text-gray-400">•</p>
-				<p class="uppercase font-bold text-gray-300">{reviews[0].company}</p>
+				<p class="uppercase font-bold text-gray-300">{reviews[0].data.company}</p>
 			</div>
-			<p>{reviews[0].message}</p>
+			<p>{reviews[0].data.message}</p>
 		</div>
 	</div>
 </div>

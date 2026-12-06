@@ -21,6 +21,21 @@ const projects = defineCollection({
 		}),
 });
 
+const reviews = defineCollection({
+	loader: glob({
+		pattern: "**/*.md",
+		base: "./src/content/reviews",
+	}),
+
+	schema: () =>
+		z.object({
+			message: z.string(),
+			person: z.string(),
+			company: z.string(),
+		}),
+});
+
 export const collections = {
 	projects,
+	reviews,
 };

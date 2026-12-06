@@ -7,15 +7,7 @@ import TopBar from '../components/TopBar.astro';
 import ReviewBar from '../components/ReviewBar.astro';
 
 import backgroundImage from "../assets/background.png";
-
-// TODO: move into content folder
-const reviews = [
-	{ message: 'You listened to what we wanted right from the start and kept us in the loop all the way through, from quoting to design to the final sign-off.', person: 'Lisa', company: 'DS Total Solutions Ltd' },
-	{ message: 'We wouldn\'t hesitate to recommend Richard to others and would gladly work with him again should the opportunity arise.', person: 'Laura Jenkins', company: 'KGM Motors UK' },
-	{ message: 'They are always around to answer any enquiries we may have but also to advise on a better way of making our ideas come to life.', person: 'Laura', company: 'Data 1st Ltd' },
-]
 ---
-
 
 <!doctype html>
 <html lang="en">
@@ -55,7 +47,7 @@ const reviews = [
 					</div>
 				</main>
 
-				<ReviewBar reviews={reviews}/>
+				<ReviewBar />
 			</div>
 		</div>
 	</body>
