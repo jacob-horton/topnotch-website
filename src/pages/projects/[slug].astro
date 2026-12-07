@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
+import Card from "../../components/Card.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -17,24 +18,38 @@ const { Content } = await render(project);
 ---
 
 <Layout>
-  <article>
-    <h1>{project.data.client}</h1>
+  <article class="flex flex-col gap-8">
+    <h1 class="text-4xl font-extrabold leading-tight font-header">{project.data.client}</h1>
 
-    <Image
-      src={project.data.image}
-      alt={project.data.client}
-      width={1200}
-    />
+    <Card>
+      <div class="flex gap-8">
+        <div class="rounded-xl overflow-clip h-fit flex-1">
+          <Image
+            src={project.data.image}
+            alt={project.data.client}
+            width={1200}
+          />
+        </div>
 
-    <h2>The Brief</h2>
-    <p>{project.data.brief}</p>
+        <div class="flex flex-col gap-4 flex-1">
+          <div>
+            <h2 class="text-2xl font-bold font-header">The Brief</h2>
+            <p>{project.data.brief}</p>
+          </div>
 
-    <h2>Our Approach</h2>
-    <p>{project.data.approach}</p>
+          <div>
+            <h2 class="text-2xl font-bold font-header">Our Approach</h2>
+            <p>{project.data.approach}</p>
+          </div>
 
-    <h2>Client Reaction</h2>
-    <p>{project.data.reaction}</p>
+          <div>
+            <h2 class="text-2xl font-bold font-header">Client Reaction</h2>
+            <p>{project.data.reaction}</p>
+          </div>
 
-    <Content />
+          <Content />
+        </div>
+      </div>
+    </Card>
   </article>
 </Layout>
