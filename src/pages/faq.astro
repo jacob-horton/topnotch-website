@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+import { faqs } from '../data/faqs';
+---
+
+<Layout>
+	{faqs.map((faq) =>
+		<Card>
+			<div class="flex flex-col gap-4">
+				<div class="flex flex-col font-header">
+					<h2 class="font-bold text-2xl">{faq.sectionName}</h2>
+				</div>
+
+				<div class="flex flex-col gap-6 flex-1">
+					{faq.questionAnswers.map((qa) =>
+						<div class="flex flex-col gap-2 flex-1">
+							<h3 class="font-bold text-lg">{qa.question}</h3>
+							<p set:html={qa.answer}></p>
+						</div>
+					 )}
+				</div>
+			</div>
+		</Card>
+	)}
+
+	<Card>
+		<div class="flex flex-col gap-4">
+			<div class="flex flex-col font-header">
+				<h2 class="font-bold text-2xl">Guarantees</h2>
+			</div>
+
+			<ul class="list-disc list-inside">
+				<li>All furniture will come with a manufacturer’s guarantee of at least one year, but it is often more – three, five or ten years depending on the item.</li>
+				<li>All Top Notch installation work comes with a one-year guarantee.</li>
+			</ul>
+		</div>
+	</Card>
+</Layout>

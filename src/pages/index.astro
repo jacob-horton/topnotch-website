@@ -12,7 +12,7 @@ const projects = await getCollection("projects");
 import heroImage from '../assets/hero.png';
 import { getCollection } from 'astro:content';
 
-import { products } from '../data/products.ts'
+import { products } from '../data/products'
 
 const sortedProjects = projects.sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
