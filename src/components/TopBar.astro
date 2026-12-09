@@ -6,7 +6,13 @@ import logo from '../assets/logo.png';
 <div class="bg-white shadow-md py-5 flex items-center justify-center w-full sticky top-0 z-10">
 	<div class="max-w-7xl px-8 flex gap-3 justify-between items-center whitespace-nowrap w-full flex-col md:flex-row text-sm md:text-base">
 		<a href="/" class="flex gap-5 md:gap-8 items-center items-center">
-			<Image src={logo} alt="TopNotch logo" height={50} />
+			<Image
+			  src={logo}
+			  alt="TopNotch logo"
+			  width={logo.width}
+			  height={logo.height}
+			  class="h-[50px] w-auto object-contain"
+			/>
 
 			<div class="flex gap-1 md:gap-3 flex-col sm:flex-row sm:items-center">
 				<p class="font-bold">Swindon & M4 Corridor</p>
