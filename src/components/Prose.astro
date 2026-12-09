@@ -1,0 +1,34 @@
+---
+const { class: className = '' } = Astro.props;
+
+const proseClasses = [
+  'prose prose-lg max-w-none',
+  'prose-headings:font-header',
+  'prose-headings:font-bold',
+  'prose-headings:tracking-tight',
+  'prose-h1:text-4xl',
+  'prose-h2:text-2xl',
+  'prose-h3:text-xl',
+  'prose-p:leading-relaxed',
+  'prose-a:text-topnotch-blue',
+  'prose-a:font-semibold',
+  'hover:prose-a:underline',
+  'prose-strong:font-bold',
+  'prose-blockquote:border-topnotch-blue',
+  'prose-blockquote:bg-topnotch-blue-light',
+  'prose-blockquote:rounded-xl',
+  'prose-blockquote:py-1',
+  'prose-blockquote:px-4',
+  'prose-li:marker:text-topnotch-blue',
+  'prose-img:rounded-xl',
+  'prose-hr:border-gray-200',
+  'prose-code:text-topnotch-blue',
+  'prose-code:bg-topnotch-blue-light',
+  'prose-code:rounded',
+  'prose-code:px-1',
+];
+---
+
+<div class:list={[...proseClasses, className]}>
+  <slot />
+</div>

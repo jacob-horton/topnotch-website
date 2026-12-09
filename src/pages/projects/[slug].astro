@@ -3,6 +3,9 @@ import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Card from "../../components/Card.astro";
+import ImageGallery from "../../components/ImageGallery.astro";
+import ProjectDetails from "../../components/ProjectDetails.astro";
+import Prose from "../../components/Prose.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -15,41 +18,88 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+const hasContent = Boolean(project.body?.trim());
+
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/projects/**/*.{jpg,jpeg,png,webp}',
+  { eager: true }
+);
+
+// Get images belonging to this project
+const images = Object.entries(allImages)
+  .filter(([path]) =>
+    path.startsWith(`/src/assets/projects/${project.id}/`)
+  )
+  .filter(([path]) =>
+    !path.endsWith('/thumbnail.jpg')
+  )
+  .sort(([a], [b]) => a.localeCompare(b));
 ---
 
 <Layout>
-  <article class="flex flex-col gap-8">
-    <h1 class="text-4xl font-extrabold leading-tight font-header">{project.data.client}</h1>
+  <article class="flex flex-col gap-8 min-w-0">
 
+    {/* Project heading */}
+    <header class="flex flex-col gap-2 px-2 text-topnotch-blue-dark">
+      <p class="uppercase tracking-wider font-bold text-sm font-header opacity-80">
+        Our work / Project showcase
+      </p>
+
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight font-header">
+        {project.data.client}
+      </h1>
+    </header>
+
+    {/* Main project */}
     <Card>
-      <div class="flex gap-8">
-        <div class="rounded-xl overflow-clip h-fit flex-1">
-          <Image
-            src={project.data.image}
-            alt={project.data.client}
-            width={1200}
-          />
+      <div class="flex flex-col gap-6">
+
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+
+          <div class="flex flex-1 min-w-0 w-full">
+            <Image
+              src={project.data.thumbnail}
+              alt={project.data.client}
+              width={1200}
+              class="w-full h-auto rounded-xl"
+            />
+          </div>
+
+          <ProjectDetails project={project.data} />
+
         </div>
 
-        <div class="flex flex-col gap-4 flex-1">
-          <div>
-            <h2 class="text-2xl font-bold font-header">The Brief</h2>
-            <p>{project.data.brief}</p>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold font-header">Our Approach</h2>
-            <p>{project.data.approach}</p>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold font-header">Client Feedback</h2>
-            <p>{project.data.feedback}</p>
-          </div>
-
-          <Content />
-        </div>
       </div>
     </Card>
+
+    {/* Gallery */}
+    <Card>
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col font-header">
+          <p class="uppercase tracking-wider text-gray-300 font-bold">
+            Project showcase
+          </p>
+          <h2 class="font-bold text-2xl">Installation Gallery</h2>
+        </div>
+
+        <hr class="border-gray-200"/>
+
+        <ImageGallery
+          images={images.map(([_, image]) => ({
+            src: image.default
+          }))}
+        />
+      </div>
+    </Card>
+
+    {/* Additional content */}
+    {hasContent && (
+      <Card>
+        <Prose>
+          <Content />
+        </Prose>
+      </Card>
+    )}
   </article>
 </Layout>

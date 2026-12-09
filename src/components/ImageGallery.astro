@@ -1,0 +1,18 @@
+---
+const { images } = Astro.props;
+
+import { Image } from "astro:assets";
+---
+
+<section class="flex flex-nowrap gap-4 overflow-x-auto w-full min-w-0 max-w-full">
+  {images.map((image) => (
+    <div class="rounded-xl overflow-hidden flex-none h-80">
+      <Image
+        src={image.src}
+        alt="TODO"
+        width={1200}
+        class="h-full w-auto max-w-none object-contain"
+      />
+    </div>
+  ))}
+</section>

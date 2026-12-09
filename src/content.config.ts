@@ -13,7 +13,7 @@ const projects = defineCollection({
 			date: z.coerce.date(),
 			client: z.string(),
 
-			image: image(),
+			thumbnail: image(),
 
 			brief: z.string(),
 			approach: z.string(),
