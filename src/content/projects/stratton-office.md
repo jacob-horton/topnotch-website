@@ -2,7 +2,7 @@
 client: "Stratton Office, Swindon"
 thumbnail: "../../assets/projects/stratton-office/stratton-office-2.jpeg"
 # TODO: fix the date
-date: 2026-10-02
+date: 2026-10-01
 
 brief: "Expand an upstairs office from three to six workstations, while retaining storage, printer access and a flexible meeting space."
 

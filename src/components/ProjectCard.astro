@@ -31,5 +31,8 @@ const { project } = Astro.props;
       <ProjectDetails project={project} />
     </div>
 
+    <a href={`/projects/${project.id}`}  class="bg-topnotch-blue hover:bg-topnotch-blue-dark transition text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+      Read more
+    </a>
   </div>
 </Card>

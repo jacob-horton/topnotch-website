@@ -2,7 +2,7 @@
 client: "TECE Ltd, Glastonbury"
 thumbnail: "../../assets/projects/tece/tece-1.jpeg"
 # TODO: fix the date
-date: 2026-10-03
+date: 2026-10-02
 
 brief: "Supply a bespoke grey meeting table for the Director's office and a large boardroom table with seating for at least 10 people."
 

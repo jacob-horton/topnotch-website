@@ -2,7 +2,7 @@
 client: "Charlton Park Estate"
 thumbnail: "../../assets/projects/charlton-park-estate/thumbnail.jpg"
 # TODO: fix the date
-date: 2026-10-01
+date: 2026-10-03
 
 brief: "Supply and install 8 electric sit-stand work stations, breakout sofa and table, 12-seater boardroom table and chairs. Power supplies to all plus monitors and stands."
 
