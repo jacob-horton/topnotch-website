@@ -1,6 +1,5 @@
 ---
 client: "TECE Ltd, Glastonbury"
-# TODO: image here
 thumbnail: "../../assets/projects/tece/tece-1.jpeg"
 # TODO: fix the date
 date: 2026-10-03

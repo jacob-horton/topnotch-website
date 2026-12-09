@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
+import ProjectDetails from '../../components/ProjectDetails.astro'
+
 import { getCollection } from 'astro:content';
 
 const projects = await getCollection("projects");
@@ -17,19 +19,16 @@ const projects = await getCollection("projects");
 				<div class="flex gap-8">
 					<div class="rounded-xl overflow-clip h-fit flex-1">
 					  <Image
-					    src={project.data.image}
+					    src={project.data.thumbnail}
 					    alt={project.data.client}
 					    width={1200}
 					  />
 					</div>
 
-					<p class="flex-1">
-						{project.data.feedback}
-					</p>
-
+					<ProjectDetails project={project.data} />
 				</div>
 
-				<a href={`/projects/${project.id}`}  class="bg-topnotch-blue text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+				<a href={`/projects/${project.id}`}  class="bg-topnotch-blue hover:bg-topnotch-blue-dark transition text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
 					Read more
 				</a>
 			</div>

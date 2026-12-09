@@ -1,32 +1,94 @@
+
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'FAQs', href: '/faq' },
+];
 ---
 
-<div class="bg-white shadow-md py-5 flex items-center justify-center w-full sticky top-0 z-10">
-	<div class="max-w-7xl px-8 flex gap-3 justify-between items-center whitespace-nowrap w-full flex-col md:flex-row text-sm md:text-base">
-		<a href="/" class="flex gap-5 md:gap-8 items-center items-center">
-			<Image
-			  src={logo}
-			  alt="TopNotch logo"
-			  width={logo.width}
-			  height={logo.height}
-			  class="h-[50px] w-auto object-contain"
-			/>
+<header class="sticky top-0 z-50 w-full bg-white shadow-md">
+  <div class="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 px-4 py-4 sm:px-6 md:flex md:justify-between md:gap-6 md:px-8 md:py-4">
+      <!-- Brand -->
+      <a
+        href="/"
+        class="flex w-fit min-w-0 items-center gap-3 justify-self-start md:gap-5"
+        aria-label="Top Notch home"
+      >
+        <Image
+          src={logo}
+          alt="Top Notch"
+          width={logo.width}
+          height={logo.height}
+          class="h-10 w-auto shrink-0 object-contain sm:h-12"
+        />
 
-			<div class="flex gap-1 md:gap-3 flex-col sm:flex-row sm:items-center">
-				<p class="font-bold">Swindon & M4 Corridor</p>
-				<p class="hidden sm:block text-gray-400">•</p>
-				<p class="text-gray-400">Workspace fitting</p>
-			</div>
-		</a>
+        <div class="hidden flex-col text-sm leading-tight sm:flex">
+          <span class="font-bold text-gray-900">Swindon & M4 Corridor</span>
+          <span class="mt-1 text-gray-500">Workspace fitting</span>
+        </div>
+      </a>
 
-		<div class="bg-topnotch-blue w-fit px-4 py-1.5 rounded text-white font-bold flex gap-3 items-center">
-			<div class="*:size-5">
-				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone preview-icon"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
-			</div>
+      <!-- Main navigation -->
+      <nav
+        aria-label="Main navigation"
+        class="col-span-2 row-start-2 border-t border-gray-100 pt-2 md:col-span-1 md:row-auto md:border-0 md:pt-0"
+      >
+        <ul class="flex items-center justify-between gap-2 text-sm font-semibold md:justify-center md:gap-5">
+          {navLinks.map((link) => {
+            const isActive = link.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(link.href);
 
-			<a href="tel:+447817031315" class="whitespace-nowrap">07817 031 315</a>
-		</div>
-	</div>
-</div>
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-md px-3 py-2 transition-colors',
+                    'md:px-2 md:py-1.5',
+                    'hover:bg-topnotch-blue-light hover:text-topnotch-blue',
+                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-topnotch-blue',
+                    isActive
+                      ? 'text-topnotch-blue'
+                      : 'text-gray-700',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <!-- Contact -->
+      <a
+        href="tel:+447817031315"
+        class="flex items-center justify-center gap-1.5 justify-self-end rounded-lg bg-topnotch-blue hover:bg-topnotch-blue-dark px-2.5 py-1.5 text-xs font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-topnotch-blue sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
+        aria-label="Call Top Notch on 07817 031 315"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="size-4 shrink-0"
+        >
+          <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+        </svg>
+        <span class="whitespace-nowrap">07817 031 315</span>
+      </a>
+  </div>
+</header>
