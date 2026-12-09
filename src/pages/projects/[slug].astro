@@ -26,12 +26,16 @@ const allImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true }
 );
 
-// Get images belonging to this project
 const images = Object.entries(allImages)
   .filter(([path]) =>
     path.startsWith(`/src/assets/projects/${project.id}/`)
   )
   .sort(([a], [b]) => a.localeCompare(b));
+
+// Determine thumbnail orientation
+const thumbnail = project.data.thumbnail;
+const isPortrait = thumbnail.height > thumbnail.width;
+const isLandscape = thumbnail.width > thumbnail.height;
 ---
 
 <Layout>
@@ -48,22 +52,36 @@ const images = Object.entries(allImages)
       </h1>
     </header>
 
+
     {/* Main project */}
     <Card>
       <div class="flex flex-col gap-6">
 
         <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
 
-          <div class="flex flex-1 min-w-0 w-full">
-            <Image
-              src={project.data.thumbnail}
-              alt={project.data.client}
-              width={1200}
-              class="w-full h-auto rounded-xl"
-            />
+          <div
+            class:list={[
+              "w-full flex justify-center min-w-0",
+              isPortrait ? "lg:w-1/3" : isLandscape ? "lg:w-3/5" : "lg:w-2/5"
+            ]}
+          >
+            <div
+              class:list={[
+                "overflow-hidden rounded-xl w-full",
+                isPortrait ? "max-w-[280px]" : "max-w-full"
+              ]}
+            >
+              <Image
+                src={thumbnail}
+                alt={project.data.client}
+                class="block w-full h-auto object-contain"
+              />
+            </div>
           </div>
 
-          <ProjectDetails project={project.data} />
+          <div class="flex-1 min-w-0 w-full">
+            <ProjectDetails project={project.data} />
+          </div>
 
         </div>
 

@@ -1,38 +1,64 @@
+
 ---
 import { Image } from 'astro:assets';
 import Card from '../components/Card.astro';
 import ProjectDetails from '../components/ProjectDetails.astro';
 
-const { project } = Astro.props;
+const { project, isRecent } = Astro.props;
+
+const thumbnail = project.thumbnail;
+const isPortrait = thumbnail.height > thumbnail.width;
+const isLandscape = thumbnail.width > thumbnail.height;
 ---
 
 <Card>
   <div class="flex flex-col gap-6">
 
     <div class="flex flex-col font-header">
-      <p class="uppercase tracking-wider text-gray-300 font-bold">
-        Recent Project
-      </p>
+      {isRecent &&
+        <p class="uppercase tracking-wider text-gray-300 font-bold">
+          Recent Project
+        </p>
+      }
       <h2 class="font-bold text-2xl">{project.client}</h2>
     </div>
 
     <hr class="border-gray-200"/>
 
-    <div class="flex flex-col lg:flex-row gap-6 items-start">
-      <div class="flex flex-1 min-w-0">
-        <Image
-          src={project.thumbnail}
-          alt={project.client}
-          width={1200}
-          class="w-full h-auto rounded-xl"
-        />
+    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+
+      <div
+        class:list={[
+          "w-full flex justify-center min-w-0",
+          isPortrait ? "lg:w-1/3" : isLandscape ? "lg:w-1/2" : "lg:w-2/5"
+        ]}
+      >
+        <div
+          class:list={[
+            "overflow-hidden rounded-xl w-full",
+            isPortrait ? "max-w-[260px]" : "max-w-full"
+          ]}
+        >
+          <Image
+            src={thumbnail}
+            alt={project.client}
+            class="block w-full h-auto object-contain"
+          />
+        </div>
       </div>
 
-      <ProjectDetails project={project} />
+      <div class="flex-1 min-w-0 w-full">
+        <ProjectDetails project={project} />
+      </div>
+
     </div>
 
-    <a href={`/projects/${project.id}`}  class="bg-topnotch-blue hover:bg-topnotch-blue-dark transition text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
+    <a
+      href={`/projects/${project.id}`}
+      class="bg-topnotch-blue hover:bg-topnotch-blue-dark transition text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold"
+    >
       Read more
     </a>
+
   </div>
 </Card>

@@ -1,9 +1,6 @@
 ---
-import { Image } from "astro:assets";
-
 import Layout from '../../layouts/Layout.astro';
-import Card from '../../components/Card.astro';
-import ProjectDetails from '../../components/ProjectDetails.astro'
+import ProjectCard from '../../components/ProjectCard.astro';
 
 import { getCollection } from 'astro:content';
 
@@ -11,27 +8,5 @@ const projects = await getCollection("projects");
 ---
 
 <Layout>
-	{projects.map((project) =>
-		<Card>
-			<div class="flex flex-col gap-4">
-				<h2 class="text-2xl font-bold font-header">{project.data.client}</h2>
-
-				<div class="flex gap-8">
-					<div class="rounded-xl overflow-clip h-fit flex-1">
-					  <Image
-					    src={project.data.thumbnail}
-					    alt={project.data.client}
-					    width={1200}
-					  />
-					</div>
-
-					<ProjectDetails project={project.data} />
-				</div>
-
-				<a href={`/projects/${project.id}`}  class="bg-topnotch-blue hover:bg-topnotch-blue-dark transition text-white w-fit pl-6 pr-5 py-2 rounded-lg cursor-pointer flex gap-3 items-center font-bold">
-					Read more
-				</a>
-			</div>
-		</Card>
-	 )}
-  </Layout>
+	{projects.map((project) => <ProjectCard project={{...project.data, id: project.id}} />)}
+</Layout>
