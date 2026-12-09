@@ -8,7 +8,7 @@ brief: "Expand an upstairs office from three to six workstations, while retainin
 
 approach: "Designed a bespoke six-person workstation layout around the unusual room shape, making efficient use of limited floor space while preserving access, storage and collaborative working."
 
-feedback: "TODO"
+# feedback: "TODO"
 ---
 
 ## The Brief

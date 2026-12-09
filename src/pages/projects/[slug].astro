@@ -31,9 +31,6 @@ const images = Object.entries(allImages)
   .filter(([path]) =>
     path.startsWith(`/src/assets/projects/${project.id}/`)
   )
-  .filter(([path]) =>
-    !path.endsWith('/thumbnail.jpg')
-  )
   .sort(([a], [b]) => a.localeCompare(b));
 ---
 

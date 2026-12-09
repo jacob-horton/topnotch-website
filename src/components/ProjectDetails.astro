@@ -11,7 +11,9 @@ const { project } = Astro.props;
     <b>How Top Notch handled it:</b> {project.approach}
   </p>
 
-  <p class="bg-topnotch-blue-light border border-blue-200 px-5 py-3 rounded-xl">
-    <b>Client's feedback:</b> "{project.feedback}"
-  </p>
+  {project.feedback &&
+	  <p class="bg-topnotch-blue-light border border-blue-200 px-5 py-3 rounded-xl">
+		<b>Client's feedback:</b> "{project.feedback}"
+	  </p>
+  }
 </div>

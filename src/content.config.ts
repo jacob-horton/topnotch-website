@@ -17,7 +17,7 @@ const projects = defineCollection({
 
 			brief: z.string(),
 			approach: z.string(),
-			feedback: z.string(),
+			feedback: z.string().optional(),
 		}),
 });
 
