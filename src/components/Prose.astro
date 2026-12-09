@@ -1,3 +1,4 @@
+
 ---
 const { class: className = '' } = Astro.props;
 
@@ -6,19 +7,18 @@ const proseClasses = [
   'prose-headings:font-header',
   'prose-headings:font-bold',
   'prose-headings:tracking-tight',
+  'prose-headings:text-gray-900',
   'prose-h1:text-4xl',
   'prose-h2:text-2xl',
+  'prose-h2:mt-10',
+  'prose-h2:mb-4',
   'prose-h3:text-xl',
+  'prose-h3:mt-8',
   'prose-p:leading-relaxed',
+  'prose-p:text-gray-700',
   'prose-a:text-topnotch-blue',
   'prose-a:font-semibold',
   'hover:prose-a:underline',
-  'prose-strong:font-bold',
-  'prose-blockquote:border-topnotch-blue',
-  'prose-blockquote:bg-topnotch-blue-light',
-  'prose-blockquote:rounded-xl',
-  'prose-blockquote:py-1',
-  'prose-blockquote:px-4',
   'prose-li:marker:text-topnotch-blue',
   'prose-img:rounded-xl',
   'prose-hr:border-gray-200',
@@ -26,8 +26,38 @@ const proseClasses = [
   'prose-code:bg-topnotch-blue-light',
   'prose-code:rounded',
   'prose-code:px-1',
+
+  'prose-blockquote:not-italic',
+  'prose-blockquote:bg-topnotch-blue-light',
+  'prose-blockquote:border',
+  'prose-blockquote:border-blue-200',
+  'prose-blockquote:rounded-xl',
+  'prose-blockquote:px-5',
+  'prose-blockquote:py-3',
+  'prose-blockquote:my-6',
 ];
 ---
+
+<style>
+  .prose :global(blockquote) {
+    quotes: none;
+  }
+
+  .prose :global(blockquote p) {
+    margin-block: 0;
+    line-height: inherit;
+    color: var(--color-gray-800);
+  }
+
+  .prose :global(blockquote p::before),
+  .prose :global(blockquote p::after) {
+    content: none !important;
+  }
+
+  .prose :global(blockquote strong) {
+    color: var(--color-topnotch-blue);
+  }
+</style>
 
 <div class:list={[...proseClasses, className]}>
   <slot />
